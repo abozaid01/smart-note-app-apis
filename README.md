@@ -68,11 +68,34 @@ This project follows a **modular architecture** with separate modules for differ
    Copy `.env.example` to `.env` and configure:
 
    ```env
-   PORT=3000
-   MONGODB_URI=mongodb://localhost:27017/smart-note-app
-   EMAIL_USER=your-email@gmail.com
-   EMAIL_PASS=your-app-password
-   # ... other variables
+   # Server Configuration
+    PORT=3000
+    NODE_ENV=development
+
+    # Database
+    MONGODB_URI=mongodb://localhost:27017/smart-note-app
+
+    # JWT Configuration
+    JWT_PRIVATE_KEY_PATH=./keys/private.pem
+    JWT_PUBLIC_KEY_PATH=./keys/public.pem
+    JWT_EXPIRES_IN=24h
+
+    # Email Configuration
+    EMAIL_HOST=
+    EMAIL_USER=
+    EMAIL_PASS=
+    EMAIL_PORT=
+    EMAIL_SECURE=
+
+    # Security
+    BCRYPT_ROUNDS=12
+    OTP_EXPIRES_IN=600000
+    MAX_LOGIN_ATTEMPTS=5
+    LOCKOUT_TIME=900000
+
+    # Rate Limiting
+    RATE_LIMIT_WINDOW=900000
+    RATE_LIMIT_MAX_REQUESTS=100
    ```
 
 5. **Start the application**
